@@ -747,6 +747,7 @@ function applyFlavorDOM(f,idx){
   $('detailName').textContent=f.name;
   $('detailDesc').textContent=f.detail;
   $('detailNotes').innerHTML=f.notes.map(function(n){return '<span class="note">'+n+'</span>'}).join('');
+  var fb=document.getElementById('fallbackCan'); if(fb)fb.src=f.img;
   colorTargets.rim.set(f.accent);colorTargets.fill.set(f.accent2);
   colorTargets.ring.set(f.accent);colorTargets.orb.set(f.accent);
   colorTargets.part.set(f.bright);colorTargets.shoulder.set(f.bright);
