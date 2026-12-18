@@ -517,8 +517,13 @@ var scene=new THREE.Scene();
 var camera=new THREE.PerspectiveCamera(38,1,0.1,60);
 camera.position.set(0,0.35,8.2);
 
-var pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+var hasEnv=false;
+try{
+  if(THREE.RoomEnvironment){ hasEnv=true;
+    var pmrem=new THREE.PMREMGenerator(renderer);
+    scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+  }
+}catch(e){}
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a0d14,0.55));
 var key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,6,6);scene.add(key);
