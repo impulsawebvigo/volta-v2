@@ -503,8 +503,11 @@ function makeLabel(f){
 
 /* ---------- Three.js scene ---------- */
 var stage=$('stage');
-var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+var renderer;
+try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); }
+catch(e){ if(window.__voltaFallback)window.__voltaFallback(); throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+renderer.domElement.addEventListener('webglcontextlost',function(ev){ev.preventDefault();if(window.__voltaFallback)window.__voltaFallback();});
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
