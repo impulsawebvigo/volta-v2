@@ -999,7 +999,20 @@ window.__voltaFallback=function(){
   document.getElementById('inicio').appendChild(img);
 };
 (function boot(){
+  if(window.THREE){(function boot(){
   if(window.THREE){requestAnimationFrame(function(){setTimeout(initDemo,0)});return;}
+  var cdns=[
+    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
+    'https://unpkg.com/three@0.160.0/build/three.min.js'
+  ];
+  (function next(i){
+    if(i>=cdns.length){window.__voltaFallback();return;}
+    var sc=document.createElement('script');sc.src=cdns[i];
+    sc.onload=function(){ if(window.THREE){initDemo();}else{next(i+1);} };
+    sc.onerror=function(){next(i+1)};
+    document.head.appendChild(sc);
+  })(0);
+})();return;}
   var cdns=[
     'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
     'https://unpkg.com/three@0.160.0/build/three.min.js'
