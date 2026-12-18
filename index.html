@@ -255,7 +255,8 @@
     .marquee-track,.hint{animation:none}
     html{scroll-behavior:auto}
   }
-/* ---------- v2: parallax, cards con foto, modal ingredientes, fallback ---------- */
+
+  /* ---------- v2: parallax, cards con foto, modal ingredientes, fallback ---------- */
   :root{--px:0;--py:0;--sy:0}
   .glow-a{transform:translate(calc(-50% + var(--px)*26px),calc(-50% + var(--py)*20px + var(--sy)*.12px))}
   .glow-b{transform:translate(calc(var(--px)*-38px),calc(var(--py)*-26px + var(--sy)*.2px))}
@@ -299,7 +300,6 @@
     border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 90px -20px var(--accent);animation:floaty 5s ease-in-out infinite;z-index:2}
   @keyframes floaty{0%,100%{transform:translate(-50%,-52%) rotate(-1.2deg)}50%{transform:translate(-50%,-48%) rotate(1.2deg)}}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fallback-can{animation:none}}
-
 </style>
 </head>
 <body>
@@ -423,6 +423,7 @@
   <span>VOLTA es una marca ficticia creada para esta demostración.</span>
   <span>Demo conceptual de Impulsa Web</span>
 </footer>
+
 
 <div class="modal-back" id="ingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ingTitle">
   <div class="modal-wrap">
@@ -943,6 +944,7 @@ if(document.fonts&&document.fonts.ready){
   });
 }
 }
+
 /* ---- Modal ingredientes + parallax + reveal (independiente del 3D) ---- */
 (function(){
   var modal=document.getElementById('ingModal');
@@ -954,6 +956,7 @@ if(document.fonts&&document.fonts.ready){
   document.getElementById('ingOk').addEventListener('click',closeIng);
   modal.addEventListener('click',function(e){if(e.target===modal)closeIng()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIng()});
+
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced){
     var tx=0,ty=0,cx=0,cy=0,sy=0;
@@ -976,6 +979,7 @@ if(document.fonts&&document.fonts.ready){
   });
 })();
 
+
 /* Diagnóstico opcional: ?diag=1 */
 if(location.search.indexOf('diag=1')>-1){
   setTimeout(function(){
@@ -990,6 +994,7 @@ if(location.search.indexOf('diag=1')>-1){
     d.textContent=info;document.body.appendChild(d);
   },4000);
 }
+
 /* ---- Carga robusta de Three.js: local -> jsDelivr -> unpkg -> fallback con foto ---- */
 window.__voltaFallback=function(){
   if(window.__voltaOk||document.getElementById('fallbackCan'))return;
@@ -999,7 +1004,6 @@ window.__voltaFallback=function(){
   document.getElementById('inicio').appendChild(img);
 };
 (function boot(){
-  if(window.THREE){(function boot(){
   if(window.THREE){requestAnimationFrame(function(){setTimeout(initDemo,0)});return;}
   var cdns=[
     'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
@@ -1012,20 +1016,8 @@ window.__voltaFallback=function(){
     sc.onerror=function(){next(i+1)};
     document.head.appendChild(sc);
   })(0);
-})();return;}
-  var cdns=[
-    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
-    'https://unpkg.com/three@0.160.0/build/three.min.js'
-  ];
-  (function next(i){
-    if(i>=cdns.length){window.__voltaFallback();return;}
-    var sc=document.createElement('script');sc.src=cdns[i];
-    sc.onload=function(){ if(window.THREE){initDemo();}else{next(i+1);} };
-    sc.onerror=function(){next(i+1)};
-    document.head.appendChild(sc);
-  })(0);
 })();
-requestAnimationFrame(function(){setTimeout(initDemo,0)});
+
 </script>
 </body>
 </html>
