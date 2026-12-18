@@ -590,7 +590,7 @@ baseDisc.position.y=-topY-0.34;can.add(baseDisc);
 (function(){
   var geo=new THREE.SphereGeometry(1,10,10);
   var mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.08,metalness:0,transparent:true,opacity:0.5,envMapIntensity:1.6});
-  var count=reduced?0:150;
+  var count=reduced?0:90;
   var inst=new THREE.InstancedMesh(geo,mat,count);
   var m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3();
   var seed=31;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
