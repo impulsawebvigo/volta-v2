@@ -943,6 +943,17 @@ if(document.fonts&&document.fonts.ready){
   });
 }
 }
+/* ---- Modal ingredientes + parallax + reveal (independiente del 3D) ---- */
+(function(){
+  var modal=document.getElementById('ingModal');
+  function openIng(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  function closeIng(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  if(location.hash==='#ingredientes')setTimeout(openIng,350);
+  document.querySelectorAll('[data-open-ing]').forEach(function(b){b.addEventListener('click',openIng)});
+  document.getElementById('ingClose').addEventListener('click',closeIng);
+  document.getElementById('ingOk').addEventListener('click',closeIng);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeIng()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeIng()});
 requestAnimationFrame(function(){setTimeout(initDemo,0)});
 </script>
 </body>
