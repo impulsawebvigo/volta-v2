@@ -604,6 +604,7 @@ baseDisc.position.y=-topY-0.34;can.add(baseDisc);
   can.add(inst);
 })();
 
+if(!hasEnv){can.traverse(function(o){if(o.material){o.material.metalness=Math.min(o.material.metalness||0,0.18);o.material.roughness=Math.max(o.material.roughness||0,0.38);}});}
 var canWrap=new THREE.Group();
 canWrap.add(can);
 scene.add(canWrap);
