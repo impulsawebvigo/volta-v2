@@ -525,7 +525,7 @@ try{
   }
 }catch(e){}
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x1a0d14,0.55));
+scene.add(new THREE.HemisphereLight(0xffffff,0x1a0d14,hasEnv?0.55:1.15));
 var key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,6,6);scene.add(key);
 var rim=new THREE.PointLight(0xff2e63,60,30);rim.position.set(-6,2.5,-3.5);scene.add(rim);
 var fill=new THREE.PointLight(0xff8a5c,26,30);fill.position.set(6,-2.5,3.5);scene.add(fill);
