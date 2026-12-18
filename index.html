@@ -790,7 +790,7 @@ FLAVORS.forEach(function(f,i){
   card.type='button';card.className='fcard';
   card.style.setProperty('--c1',f.accent);card.style.setProperty('--c2',f.deep);
   card.setAttribute('aria-label','Ver sabor '+f.name+' en 3D');
-  card.innerHTML='<small>Sabor 0'+(i+1)+'</small><b>'+f.name+'</b><span>'+f.notes.join(' · ')+'</span>';
+  card.innerHTML='<img src="'+f.img+'" alt="Lata VOLTA '+f.name+' con fruta e hielo" loading="lazy"><span class="fmeta"><small>Sabor 0'+(i+1)+'</small><b>'+f.name+'</b><span>'+f.notes.join(' · ')+'</span></span>';
   card.addEventListener('click',function(){
     setFlavor(i,i>current?1:-1);
     document.getElementById('inicio').scrollIntoView({behavior:reduced?'auto':'smooth'});
