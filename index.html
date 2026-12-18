@@ -728,8 +728,10 @@ function animate(){
   shoulderMat.color.lerp(colorTargets.shoulder,k);
 
   renderer.render(scene,camera);
+  if(!window.__voltaOk && renderer.info.render.triangles>0){window.__voltaOk=true;}
 }
 animate();
+setTimeout(function(){ if(!window.__voltaOk && window.__voltaFallback)window.__voltaFallback(); },6000);
 
 /* ---------- Flavor switching ---------- */
 function applyFlavorDOM(f,idx){
