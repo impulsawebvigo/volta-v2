@@ -298,6 +298,8 @@
   .fallback-can{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);height:min(62svh,560px);
     border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 90px -20px var(--accent);animation:floaty 5s ease-in-out infinite;z-index:2}
   @keyframes floaty{0%,100%{transform:translate(-50%,-52%) rotate(-1.2deg)}50%{transform:translate(-50%,-48%) rotate(1.2deg)}}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fallback-can{animation:none}}
+
 </style>
 </head>
 <body>
