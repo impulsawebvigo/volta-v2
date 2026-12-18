@@ -386,10 +386,7 @@
 function initDemo(){
 "use strict";
 var errBox=document.getElementById('err');
-window.addEventListener('error',function(e){
-  errBox.style.display='block';
-  errBox.textContent='Algo no cargó bien en la demo 3D. Probá recargar la página.';
-});
+window.addEventListener('error',function(){ if(window.__voltaFallback)window.__voltaFallback(); });
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var FLAVORS=[
